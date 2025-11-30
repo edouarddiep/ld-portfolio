@@ -1,0 +1,89 @@
+<div class="container">
+  <app-header />
+
+  <main class="portfolio">
+    <div class="hero-section">
+      <div class="left-column">
+        <div class="name-and-role">
+          <h1 class="name">Lydie<br>Diep</h1>
+          <h2 class="role">E-Commerce and content Manager</h2>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <section class="experience-section">
+          <strong class="experience-years">2013 — 2025</strong>
+          <span>12 years of experience</span>
+        </section>
+
+        <blockquote class="personal-quote">
+          <span>"Great architecture is invisible. It's what lets your code — and team — thrive.</span>
+        </blockquote>
+      </div>
+
+      <section class="hero">
+        <div class="hero-wrapper">
+          <div class="hero-image-wrapper">
+            <img class="hero-image" src="bg_transparent_bw.png" alt="Decorative background image for Lydie Diep's portfolio">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <main class="main-content">
+      <section class="about">
+          <h3>ABOUT</h3>
+          <p>Frontend architect with 10+ years of experience building enterprise-grade web applications. Passionate about clean architecture, design systems, and scalable Angular applications. Luca thrives in agile environments and has led frontend teams across fintech, healthcare, and SaaS companies.</p>
+      </section>
+
+      <section class="about">
+          <h3>EXPERIENCE</h3>
+          @for (exp of experiences(); track exp.title) {
+            <div class="experience-item">
+              <h4>{{ exp.title }}</h4>
+              <div class="experience-meta">
+                <span>{{ exp.company }}</span>
+                <span>{{ exp.location }}</span>
+                <span>{{ exp.period }}</span>
+              </div>
+              <p>{{ exp.description }}</p>
+            </div>
+          }
+      </section>
+
+      <section class="references">
+          <h3>REFERENCES</h3>
+          @for (ref of references(); track ref.name) {
+            <div class="reference-card">
+              <div class="reference-header">
+                <div class="reference-avatar">{{ ref.avatar }}</div>
+                <div>
+                  <h4>{{ ref.name }}</h4>
+                  <p class="reference-role">{{ ref.role }} @ {{ ref.company }}</p>
+                </div>
+              </div>
+              <p class="reference-quote">{{ ref.quote }}</p>
+            </div>
+          }
+      </section>
+
+      <section class="blogs">
+        <h3>BLOGS</h3>
+        @for (blog of blogs(); track blog.title) {
+          <div class="blog-card">
+            <h4>{{ blog.title }}</h4>
+            <p>{{ blog.description }}</p>
+          </div>
+        }
+      </section>
+
+      <section class="contact">
+        <h3>CONTACT</h3>
+        <div class="contact-info">
+          <div class="contact-label">Email</div>
+          <a href="mailto:lydie.diep@gmail.com" class="contact-value">lydie.diep@gmail.com</a>
+        </div>
+      </section>
+    </main>
+  </main>
+</div>
