@@ -1,0 +1,20 @@
+<nav aria-label="Portfolio table of contents">
+  <span class="rail__track" aria-hidden="true"><span class="rail__fill"></span></span>
+
+  <ul class="rail__list">
+    @for (chapter of chapters(); track chapter.id) {
+      <li class="rail__item">
+        <a
+          class="rail__link"
+          [href]="'#' + chapter.id"
+          [class.is-active]="activeId() === chapter.id"
+          [attr.aria-current]="activeId() === chapter.id ? 'true' : null"
+        >
+          <span class="rail__tick" aria-hidden="true"></span>
+          <span class="rail__index" aria-hidden="true">{{ chapter.index }}</span>
+          <span class="rail__title">{{ chapter.title }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

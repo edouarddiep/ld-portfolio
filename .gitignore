@@ -38,6 +38,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Documents sources (CV, LinkedIn, certificats) - donnees personnelles
+/design/sources/
+
 # System files
 .DS_Store
 Thumbs.db

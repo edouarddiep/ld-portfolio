@@ -1,0 +1,108 @@
+:host {
+  --reveal: clamp(0, calc((var(--p) - 0.26) / 0.34), 1);
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  color: var(--text);
+}
+
+:host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: var(--rule) solid var(--line);
+  opacity: var(--reveal);
+}
+
+.masthead__mark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  opacity: var(--reveal);
+  transform: translate3d(0, calc((1 - var(--reveal)) * -0.6rem), 0);
+  pointer-events: none;
+}
+
+:host(.is-lifted) .masthead__mark {
+  pointer-events: auto;
+}
+
+.masthead__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.masthead__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.masthead__toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: var(--rule) solid var(--line);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition:
+    color var(--dur-fast) var(--ease-inout),
+    border-color var(--dur-fast) var(--ease-inout),
+    rotate var(--dur-base) var(--ease-out-expo);
+}
+
+.masthead__toggle:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+  rotate: 35deg;
+}
+
+.masthead__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  border: var(--rule) solid var(--line-strong);
+  transition:
+    background-color var(--dur-fast) var(--ease-inout),
+    color var(--dur-fast) var(--ease-inout);
+}
+
+.masthead__cta svg {
+  transition: translate var(--dur-fast) var(--ease-out-expo);
+}
+
+.masthead__cta:hover svg {
+  translate: 0 2px;
+}
+
+.masthead__cta:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+@media (max-width: 460px) {
+  .masthead__cta span {
+    display: none;
+  }
+
+  .masthead__cta {
+    padding: 0.5rem 0.6rem;
+  }
+}

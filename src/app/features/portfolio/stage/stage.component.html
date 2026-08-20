@@ -1,0 +1,53 @@
+<div class="stage__canvas" aria-hidden="true">
+  <div class="stage__ground"></div>
+  <div class="stage__aura"></div>
+
+  <figure class="stage__portrait">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="
+          img/portrait-800.webp   800w,
+          img/portrait-1200.webp 1200w,
+          img/portrait-1800.webp 1800w
+        "
+        sizes="(max-width: 900px) 96vw, 62vh"
+      />
+      <img
+        src="img/portrait-1200.webp"
+        alt=""
+        width="1200"
+        height="1733"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </figure>
+
+  <div class="stage__veil"></div>
+  <div class="stage__scrim"></div>
+</div>
+
+<div class="stage__type">
+  <p class="stage__role">{{ profile.headline }}</p>
+
+  <h1 class="wordmark" [attr.aria-label]="fullName">
+    @for (line of nameLines(); track $index; let lineIndex = $index) {
+      <span class="wordmark__line" aria-hidden="true">
+        @for (char of line; track $index; let charIndex = $index) {
+          <span class="wordmark__char" [style.--i]="charDelay(lineIndex, charIndex)">{{ char }}</span>
+        }
+      </span>
+    }
+  </h1>
+
+  <p class="stage__years">
+    <span class="stage__years-value">{{ profile.yearsLabel }}</span>
+    <span class="stage__years-caption">{{ profile.yearsCaption }}</span>
+  </p>
+</div>
+
+<div class="stage__cue" aria-hidden="true">
+  <span class="stage__cue-label">Scroll</span>
+  <span class="stage__cue-rail"><span class="stage__cue-bead"></span></span>
+</div>

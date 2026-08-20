@@ -1,0 +1,135 @@
+:host {
+  --reveal: clamp(0, calc((var(--p) - 0.4) / 0.4), 1);
+  --rail-gutter: 1.15rem;
+
+  position: fixed;
+  top: 50%;
+  right: max(var(--space-5), calc(var(--gutter) * 0.55));
+  z-index: 15;
+  /* Largeur figee : le libelle est sorti du flux, le rail ne bouge donc
+     jamais horizontalement quand un titre apparait. */
+  width: 2.2rem;
+  translate: 0 -50%;
+  opacity: var(--reveal);
+  pointer-events: none;
+}
+
+:host(:has(.is-active)) {
+  pointer-events: auto;
+}
+
+nav {
+  position: relative;
+  padding-left: var(--rail-gutter);
+}
+
+.rail__track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rule);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.rail__fill {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top center;
+  scale: 1 var(--rail-progress, 0);
+  transition: scale 220ms linear;
+}
+
+/* Creneaux contigus et de hauteur egale : le chapitre i occupe exactement
+   la tranche [i/n, (i+1)/n] de la piste, son tick en marque le milieu. */
+.rail__list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail__item {
+  display: grid;
+  align-items: center;
+  height: 1.85rem;
+}
+
+.rail__link {
+  position: relative;
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  transition: color var(--dur-fast) var(--ease-inout);
+}
+
+.rail__tick {
+  position: absolute;
+  left: calc(var(--rail-gutter) * -1);
+  top: 50%;
+  width: 9px;
+  height: var(--rule);
+  background: var(--line-strong);
+  translate: 0 -50%;
+  transition:
+    width var(--dur-base) var(--ease-out-expo),
+    background-color var(--dur-fast) var(--ease-inout);
+}
+
+/* Sorti du flux : son apparition ne peut plus decaler le rail. Pose simplement
+   la, sans cartouche, il glisse de la droite vers la gauche au survol.
+   Le lien demarre a --rail-gutter du trait : on franchit cet ecart puis on
+   laisse un vide court. A droite le tiret comble l'espace, pas a gauche, donc
+   un ecart egal y paraitrait bien plus grand. */
+.rail__title {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--rail-gutter) + 0.5rem);
+  /* Borne a la bande reservee : un libelle trop long passe sur deux lignes
+     plutot que de deborder sur le contenu. */
+  max-width: var(--rail-label-max);
+  text-align: right;
+  text-wrap: balance;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--text);
+  translate: 0.85rem -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.5s var(--ease-inout),
+    translate 0.5s var(--ease-draw);
+}
+
+.rail__link:hover,
+.rail__link:focus-visible,
+.rail__link.is-active {
+  color: var(--text);
+}
+
+.rail__link:hover .rail__tick,
+.rail__link:focus-visible .rail__tick,
+.rail__link.is-active .rail__tick {
+  width: 16px;
+  background: var(--accent);
+}
+
+.rail__link:hover .rail__title,
+.rail__link:focus-visible .rail__title,
+.rail__link.is-active .rail__title {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+@media (max-width: 1080px) {
+  :host {
+    display: none;
+  }
+}

@@ -1,0 +1,79 @@
+:host {
+  display: grid;
+  place-items: center;
+  width: var(--picto-size, 3rem);
+  height: var(--picto-size, 3rem);
+  flex: none;
+  border: var(--rule) solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition:
+    color var(--dur-base) var(--ease-inout),
+    border-color var(--dur-base) var(--ease-inout),
+    background-color var(--dur-base) var(--ease-inout),
+    rotate var(--dur-slow) var(--ease-out-expo),
+    scale var(--dur-base) var(--ease-out-expo);
+}
+
+svg {
+  width: 58%;
+  height: 58%;
+  overflow: visible;
+}
+
+/* Trace du picto au reveal : chaque trait se dessine comme a la main,
+   les traits s'enchainant l'un apres l'autre. */
+.picto__stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.2s var(--ease-draw) var(--stroke-delay, 0ms);
+}
+
+.picto__stroke:nth-child(2) {
+  --stroke-delay: 130ms;
+}
+
+.picto__stroke:nth-child(3) {
+  --stroke-delay: 260ms;
+}
+
+.picto__stroke:nth-child(4) {
+  --stroke-delay: 390ms;
+}
+
+.picto__stroke:nth-child(5) {
+  --stroke-delay: 520ms;
+}
+
+:host-context(.is-revealed) .picto__stroke {
+  stroke-dashoffset: 0;
+}
+
+/* Au survol le trace se rejoue : le dessin du scroll est deja fini quand
+   l'utilisateur arrive sur la carte. */
+:host-context(.hobby:hover) .picto__stroke,
+:host-context(.certification:hover) .picto__stroke {
+  animation: picto-draw 1.2s var(--ease-draw) var(--stroke-delay, 0ms) both;
+}
+
+@keyframes picto-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picto__stroke {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  :host-context(.hobby:hover) .picto__stroke,
+  :host-context(.certification:hover) .picto__stroke {
+    animation: none;
+  }
+}

@@ -1,0 +1,331 @@
+:host {
+  --pa: clamp(0, calc(var(--p) / 0.48), 1);
+  --pb: clamp(0, calc((var(--p) - 0.16) / 0.62), 1);
+  --pc: clamp(0, calc((var(--p) - 0.5) / 0.5), 1);
+
+  --drift: 20vw;
+  --shrink: 0.34;
+  --rest-opacity: 0.22;
+  --portrait-height: min(90svh, 128vw);
+  --portrait-width: min(46%, 34rem);
+  --portrait-right: 4vw;
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  isolation: isolate;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage__ground {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+.stage__aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      52% 46% at calc(50% + var(--mx) * 2%) calc(56% + var(--my) * 2%),
+      var(--accent-soft),
+      transparent 68%
+    ),
+    radial-gradient(70% 60% at 50% 118%, var(--accent-soft), transparent 62%);
+  opacity: calc(1 - var(--pc) * 0.65);
+}
+
+.stage__portrait {
+  position: absolute;
+  inset: auto var(--portrait-right) 0 auto;
+  margin: 0;
+  width: var(--portrait-width);
+  height: var(--portrait-height);
+  transform-origin: 50% 100%;
+  transform: translate3d(
+      calc(var(--pb) * var(--drift) + var(--mx) * 10px),
+      calc(var(--my) * 7px),
+      0
+    )
+    scale(calc(1 - var(--pb) * var(--shrink)));
+  opacity: calc(1 - var(--pb) * (1 - var(--rest-opacity)));
+  will-change: transform, opacity;
+}
+
+.stage__portrait picture {
+  display: contents;
+}
+
+.stage__portrait img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: brightness(var(--portrait-brightness)) contrast(var(--portrait-contrast))
+    sepia(var(--portrait-tone)) hue-rotate(-8deg) saturate(1.18);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  animation: portrait-enter 1.5s var(--ease-out-expo) both;
+}
+
+@keyframes portrait-enter {
+  from {
+    clip-path: inset(100% 0 0 0);
+    scale: 1.06;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    scale: 1;
+  }
+}
+
+.stage__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, var(--bg) 97%);
+  opacity: calc(0.5 + var(--pc) * 0.5);
+}
+
+/* Voile dedie au bloc typographique : garantit le contraste du wordmark
+   meme si le portrait vient a le croiser. */
+.stage__scrim {
+  position: absolute;
+  inset: auto 0 0;
+  height: 58%;
+  background: linear-gradient(
+    to top,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--bg) 86%, transparent) 30%,
+    color-mix(in srgb, var(--bg) 45%, transparent) 62%,
+    transparent 100%
+  );
+  opacity: calc(1 - var(--pa) * 0.4);
+}
+
+.stage__type {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-top: var(--header-h);
+  text-align: left;
+}
+
+.wordmark {
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+  font-size: clamp(2.9rem, 9.6vw, 9.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  transform-origin: left center;
+  transform: translate3d(calc(var(--mx) * -5px), calc(var(--pa) * -7vh), 0)
+    scale(calc(1 - var(--pa) * 0.16));
+  opacity: calc(1 - var(--pa) * 1.35);
+  will-change: transform, opacity;
+}
+
+.wordmark__line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em 0.02em;
+}
+
+.wordmark__char {
+  display: inline-block;
+  translate: 0 115%;
+  animation: char-rise 1.05s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i) * 42ms + 380ms);
+}
+
+@keyframes char-rise {
+  to {
+    translate: 0 0;
+  }
+}
+
+.stage__role {
+  margin-bottom: clamp(0.75rem, 2vh, 1.4rem);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: calc(var(--intro) * (1 - var(--pa) * 1.6));
+  transform: translate3d(0, calc(var(--pa) * -5vh + (1 - var(--intro)) * 1rem), 0);
+  animation: intro-in 0.9s var(--ease-out-expo) 1s both;
+}
+
+.stage__years {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: clamp(1rem, 2.6vh, 1.75rem);
+  opacity: calc(var(--intro) * (1 - var(--pa) * 2));
+  transform: translate3d(0, calc(var(--pa) * -4vh + (1 - var(--intro)) * 0.75rem), 0);
+  animation: intro-in 0.9s var(--ease-out-expo) 1.25s both;
+}
+
+.stage__years-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.stage__years-caption {
+  max-width: 24ch;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.stage__cue {
+  position: absolute;
+  inset: auto var(--gutter) clamp(1.5rem, 4vh, 2.5rem) auto;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  opacity: calc(var(--intro) * (1 - var(--pa) * 3.4));
+  animation: intro-in 0.9s var(--ease-out-expo) 1.45s both;
+}
+
+.stage__cue-label {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  writing-mode: vertical-rl;
+}
+
+.stage__cue-rail {
+  position: relative;
+  display: block;
+  width: var(--rule);
+  height: clamp(2.5rem, 6vh, 4rem);
+  background: linear-gradient(to bottom, var(--line-strong), transparent);
+  overflow: hidden;
+}
+
+.stage__cue-bead {
+  position: absolute;
+  inset-inline: 0;
+  height: 40%;
+  background: var(--accent);
+  animation: bead-fall 2.4s var(--ease-inout) infinite;
+}
+
+@keyframes bead-fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(250%);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-in {
+  to {
+    --intro: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  :host {
+    --drift: 7vw;
+    --shrink: 0.2;
+    --rest-opacity: 0.14;
+    --portrait-height: min(44svh, 82vw);
+    --portrait-width: min(96%, 22rem);
+    --portrait-right: 50%;
+  }
+
+  /* Portrait ancre en haut : le bloc typographique garde le bas de l'ecran
+     pour lui, plus aucun texte ne passe sur le visage. */
+  .stage__portrait {
+    inset: clamp(4.5rem, 13svh, 8rem) 50% auto auto;
+    translate: 50% 0;
+    transform-origin: 50% 0;
+  }
+
+  .stage__scrim {
+    height: 46%;
+    background: linear-gradient(
+      to top,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 88%, transparent) 44%,
+      transparent 100%
+    );
+  }
+
+  .stage__type {
+    align-content: end;
+    justify-items: center;
+    padding-top: 0;
+    padding-bottom: clamp(2.25rem, 6vh, 3.5rem);
+    text-align: center;
+  }
+
+  .wordmark {
+    font-size: clamp(2.5rem, 17vw, 6.2rem);
+    transform-origin: center;
+    text-shadow: 0 2px 24px color-mix(in srgb, var(--bg) 82%, transparent);
+  }
+
+  .stage__years {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .stage__years-caption {
+    text-align: center;
+  }
+
+  .stage__cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage__portrait img,
+  .wordmark__char {
+    animation: none;
+  }
+
+  .stage__portrait img {
+    clip-path: none;
+  }
+
+  .wordmark__char {
+    translate: 0 0;
+  }
+
+  .stage__cue-bead {
+    display: none;
+  }
+}

@@ -1,11 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>Portfolio</title>
+  <title>Lydie Diep — Digital Marketing &amp; Content Strategy</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Lydie Diep — Global E-Commerce Content &amp; Activation Manager at Chopard. Content strategy, digital media and performance marketing, driven by data.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#171D2C">
+
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="img/portrait-1200.webp" imagesrcset="img/portrait-800.webp 800w, img/portrait-1200.webp 1200w, img/portrait-1800.webp 1800w" imagesizes="(max-width: 900px) 92vw, 62vh">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap">
+
+  <script>
+    (() => {
+      const stored = localStorage.getItem('ld-theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.dataset.theme = stored ?? (prefersLight ? 'light' : 'dark');
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

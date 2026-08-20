@@ -1,0 +1,140 @@
+:host {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.ring__dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(6.5rem, 15vw, 8.5rem);
+  aspect-ratio: 1;
+  transition: scale var(--dur-base) var(--ease-out-expo);
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+  overflow: visible;
+}
+
+circle {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ring__track {
+  stroke: var(--secondary-soft);
+  stroke-width: 5;
+}
+
+/* Epaisseur constante : seul le trace se rejoue, le gabarit ne bouge pas. */
+.ring__arc,
+.ring__glow {
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--arc);
+  transition: --arc 1.6s var(--ease-draw) var(--ring-delay, 0ms);
+}
+
+/* Halo : meme arc, floute, allume discretement au survol. */
+.ring__glow {
+  stroke-width: 8;
+  opacity: 0;
+  filter: blur(5px);
+  transition:
+    --arc 1.6s var(--ease-draw) var(--ring-delay, 0ms),
+    opacity var(--dur-base) var(--ease-inout);
+}
+
+:host(.is-revealed),
+:host-context(.is-revealed) {
+  --arc: var(--arc-target);
+}
+
+/* Le survol rejoue le remplissage de l'arc autour du cercle : au scroll il est
+   deja termine quand l'utilisateur arrive dessus. */
+:host(:hover) .ring__arc,
+:host(:focus-within) .ring__arc,
+:host(:hover) .ring__glow,
+:host(:focus-within) .ring__glow {
+  animation: arc-draw 1.3s var(--ease-draw) both;
+}
+
+@keyframes arc-draw {
+  from {
+    --arc: 1;
+  }
+  to {
+    --arc: var(--arc-target);
+  }
+}
+
+.ring__level {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.1rem;
+  padding-inline: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 1.6vw, 0.98rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
+  transition: color var(--dur-base) var(--ease-inout);
+}
+
+.ring__name {
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.ring__detail {
+  margin-top: -0.4rem;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  transition: color var(--dur-base) var(--ease-inout);
+}
+
+:host(:hover) .ring__dial,
+:host(:focus-within) .ring__dial {
+  scale: 1.04;
+}
+
+:host(:hover) .ring__glow,
+:host(:focus-within) .ring__glow {
+  opacity: 0.38;
+}
+
+:host(:hover) .ring__level,
+:host(:focus-within) .ring__level {
+  color: var(--accent-strong);
+}
+
+:host(:hover) .ring__detail,
+:host(:focus-within) .ring__detail {
+  color: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring__arc,
+  .ring__glow {
+    transition: none;
+  }
+
+  :host(:hover) .ring__arc,
+  :host(:focus-within) .ring__arc,
+  :host(:hover) .ring__glow,
+  :host(:focus-within) .ring__glow {
+    animation: none;
+  }
+}

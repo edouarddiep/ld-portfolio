@@ -1,0 +1,9 @@
+<header class="chapter__head" appReveal>
+  <span class="chapter__index">{{ index() }}</span>
+  <h2 class="chapter__title" [id]="headingId()">{{ heading() }}</h2>
+  <span class="chapter__rule" aria-hidden="true"></span>
+</header>
+
+<div class="chapter__body">
+  <ng-content />
+</div>

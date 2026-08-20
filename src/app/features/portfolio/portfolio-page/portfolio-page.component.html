@@ -1,0 +1,284 @@
+<a class="skip-link" href="#profile">Skip to content</a>
+
+<app-stage />
+
+<div class="page" id="top" appChapterSpy #spy="chapterSpy">
+  <app-scroll-rail [chapters]="chapters" [activeId]="spy.activeId()" [progress]="spy.progress()" />
+
+  <main id="main" class="page__flow shell">
+    <section appChapter="profile" index="01" heading="Profile">
+      <p class="manifesto">
+        @for (word of introWords(); track $index; let i = $index) {
+          <span class="manifesto__word" [style.--i]="i">{{ word }} </span>
+        }
+      </p>
+
+      <dl class="facts" appReveal [appRevealDelay]="120">
+        <div class="facts__item">
+          <dt class="label">Experience</dt>
+          <dd>{{ profile.yearsLabel }} years</dd>
+        </div>
+        <div class="facts__item">
+          <dt class="label">Current role</dt>
+          <dd>{{ profile.company }}</dd>
+        </div>
+        <div class="facts__item">
+          <dt class="label">Based in</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+        <div class="facts__item">
+          <dt class="label">Languages</dt>
+          <dd>FR · EN · IT · DE</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section appChapter="expertise" index="02" heading="Expertise">
+      <ul class="highlights">
+        @for (highlight of highlights; track highlight.label; let i = $index) {
+          <li class="highlight" appReveal [appRevealDelay]="i * 80">
+            <span class="highlight__value">{{ highlight.value }}</span>
+            <span class="highlight__label">{{ highlight.label }}</span>
+            <span class="highlight__context">{{ highlight.context }}</span>
+          </li>
+        }
+      </ul>
+
+      <section class="tracks" appReveal [appRevealDelay]="120">
+        <h3 class="block-title">Skills &amp; years of practice</h3>
+
+        <ul class="tracks__list">
+          @for (item of skillTracks; track item.name; let i = $index) {
+            <li>
+              <app-skill-track
+                [track]="item"
+                [ratio]="ratioOf(item)"
+                appReveal
+                [appRevealDelay]="i * 55"
+              />
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="skillset" appReveal [appRevealDelay]="150">
+        <h3 class="block-title">Skillset</h3>
+        <ul class="chips chips--accent">
+          @for (skill of skillset; track skill) {
+            <li class="chip">{{ skill }}</li>
+          }
+        </ul>
+      </section>
+    </section>
+
+    <section appChapter="experience" index="03" heading="Experience">
+      <ol class="timeline">
+        @for (job of experiences; track job.period; let i = $index) {
+          <li class="timeline__item" appReveal [appRevealDelay]="i * 60">
+            <div class="timeline__period">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="label">{{ job.period }}</span>
+              <span class="timeline__place">{{ job.location }}</span>
+
+              @if (job.logo) {
+                <span class="timeline__logo">
+                  <img [src]="job.logo" [alt]="job.company + ' logo'" width="56" height="56" loading="lazy" decoding="async" />
+                </span>
+              }
+            </div>
+
+            <div class="timeline__detail">
+              <h3 class="timeline__role">{{ job.role }}</h3>
+              <p class="timeline__company">{{ job.company }}</p>
+              <p class="timeline__summary">{{ job.summary }}</p>
+
+              <ul class="timeline__highlights">
+                @for (highlight of job.highlights; track highlight) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+
+              @if (job.achievements.length) {
+                <div class="wins">
+                  <span class="wins__title label">Key achievements</span>
+                  <ul class="wins__list">
+                    @for (win of job.achievements; track win) {
+                      <li>{{ win }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section appChapter="toolbox" index="04" heading="Toolbox">
+      <div class="tools">
+        @for (family of toolFamilies; track family.title; let i = $index) {
+          <section class="tools__family" appReveal [appRevealDelay]="i * 70">
+            <h3 class="block-title">{{ family.title }}</h3>
+            <ul class="chips">
+              @for (tool of family.tools; track tool) {
+                <li class="chip">{{ tool }}</li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    </section>
+
+    <section appChapter="education" index="05" heading="Education">
+      <div class="education__grid">
+        <ol class="education">
+          @for (item of education; track item.degree; let i = $index) {
+            <li class="education__item" appReveal [appRevealDelay]="i * 70">
+              <span class="education__logo">
+                <img [src]="item.logo" [alt]="item.school + ' logo'" width="48" height="48" loading="lazy" decoding="async" />
+              </span>
+
+              <span class="label education__period">{{ item.period }}</span>
+
+              <div>
+                <h3 class="education__degree">{{ item.degree }}</h3>
+                <p class="education__school">{{ item.school }}</p>
+              </div>
+
+              @if (item.mention) {
+                <span class="badge">{{ item.mention }}</span>
+              }
+            </li>
+          }
+        </ol>
+
+        <section class="certifications" appReveal [appRevealDelay]="140">
+          <h3 class="block-title">Other certifications</h3>
+          <ul class="certifications__list">
+            @for (certification of certifications; track certification.name; let i = $index) {
+              <li class="certification" appReveal [appRevealDelay]="180 + i * 90">
+                <app-picto [name]="certification.icon" />
+                <span class="certification__text">
+                  <span class="certification__name">{{ certification.name }}</span>
+                  <span class="certification__issuer">{{ certification.issuer }}</span>
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <section class="languages" appReveal [appRevealDelay]="120">
+        <h3 class="block-title">Language proficiency</h3>
+        <ul class="languages__list">
+          @for (language of languages; track language.name; let i = $index) {
+            <li>
+              <app-language-ring [language]="language" [delay]="i * 180" appReveal [appRevealDelay]="i * 90" />
+            </li>
+          }
+        </ul>
+      </section>
+    </section>
+
+    <section appChapter="hobbies" index="06" heading="Hobbies">
+      <ul class="hobbies__list">
+        @for (hobby of hobbies; track hobby.title; let i = $index) {
+          <li class="hobby" appReveal [appRevealDelay]="i * 90">
+            <app-picto [name]="hobby.icon" />
+            <span class="hobby__text">
+              <span class="hobby__title">{{ hobby.title }}</span>
+              <span class="hobby__quote">“{{ hobby.quote }}”</span>
+            </span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section appChapter="certificates" index="07" heading="Work certificates">
+      <p class="section-note">
+        Summary of the work certificates issued by Nestlé Nespresso SA. Each card links to the
+        original signed PDF.
+      </p>
+
+      <div class="certificates">
+        @for (certificate of certificates; track certificate.issued; let i = $index) {
+          <article class="certificate" appReveal [appRevealDelay]="i * 90">
+            <header class="certificate__head">
+              <h3 class="certificate__position">{{ certificate.position }}</h3>
+              <p class="certificate__company">{{ certificate.company }}</p>
+              <p class="certificate__period label">{{ certificate.period }}</p>
+            </header>
+
+            <ul class="chips chips--quiet">
+              @for (quality of certificate.qualities; track quality) {
+                <li class="chip">{{ quality }}</li>
+              }
+            </ul>
+
+            <footer class="certificate__foot">
+              <span class="label">Signed by</span>
+              <ul class="signatories">
+                @for (signatory of certificate.signatories; track signatory.name) {
+                  <li>
+                    <span class="signatories__name">{{ signatory.name }}</span>
+                    <span class="signatories__role">{{ signatory.role }}</span>
+                  </li>
+                }
+              </ul>
+              <p class="certificate__issued">{{ certificate.issued }}</p>
+
+              <a
+                class="certificate__link"
+                [href]="certificate.file"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'Open the PDF work certificate — ' + certificate.position + ', ' + certificate.company"
+              >
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                  <path d="M9 1.5H4.2A1.2 1.2 0 0 0 3 2.7v10.6a1.2 1.2 0 0 0 1.2 1.2h7.6a1.2 1.2 0 0 0 1.2-1.2V5.5Z" stroke-linejoin="round" />
+                  <path d="M9 1.5v4h4" stroke-linejoin="round" />
+                </svg>
+                <span>Open the PDF</span>
+                <span class="certificate__pages">{{ certificate.pages }} pages</span>
+              </a>
+            </footer>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section appChapter="contact" index="08" heading="Contact">
+      <div class="contact" appReveal>
+        <a class="contact__mail" [href]="'mailto:' + profile.email">
+          <span class="contact__mail-text">{{ profile.email }}</span>
+        </a>
+
+        <dl class="coordinates">
+          <div class="coordinates__item">
+            <dt class="label">Phone</dt>
+            <dd><a [href]="'tel:' + profile.phone.split(' ').join('')">{{ profile.phone }}</a></dd>
+          </div>
+          <div class="coordinates__item">
+            <dt class="label">Address</dt>
+            <dd>{{ profile.address }}</dd>
+          </div>
+          @for (link of profile.links; track link.url) {
+            <div class="coordinates__item">
+              <dt class="label">{{ link.label }}</dt>
+              <dd>
+                <a [href]="link.url" target="_blank" rel="noopener noreferrer">View profile</a>
+              </dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <span class="label">© {{ currentYear }} {{ profile.firstName }} {{ profile.lastName }}</span>
+    <span class="label">{{ profile.role }}</span>
+  </footer>
+</div>
+
+<div class="grain" aria-hidden="true"></div>

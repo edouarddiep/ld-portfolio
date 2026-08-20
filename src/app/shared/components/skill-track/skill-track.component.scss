@@ -1,0 +1,152 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(4rem, 1fr) auto;
+  grid-template-areas:
+    'name gauge years'
+    'range gauge years'
+    'context context context';
+  align-items: center;
+  column-gap: clamp(0.75rem, 2vw, 1.5rem);
+  row-gap: 0.2rem;
+  padding-block: 0.35rem;
+  border-radius: 3px;
+  transition: background-color var(--dur-fast) var(--ease-inout);
+}
+
+:host(:hover) {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.track__name {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease-inout);
+}
+
+.track__range {
+  grid-area: range;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+}
+
+/* Epaisseur constante : c'est le remplissage qui porte l'animation,
+   pas un changement de gabarit. */
+.track__gauge {
+  grid-area: gauge;
+  position: relative;
+  display: block;
+  height: 5px;
+  background: var(--secondary-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.track__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to right, var(--secondary), var(--accent));
+  transform-origin: left center;
+  scale: 0 1;
+  transition: scale 1.5s var(--ease-draw) var(--reveal-delay, 0ms);
+}
+
+:host(.is-revealed) .track__fill {
+  scale: var(--ratio) 1;
+}
+
+/* Le survol rejoue le remplissage de gauche a droite : l'animation du scroll
+   est deja terminee quand l'utilisateur arrive sur la ligne. */
+:host(:hover) .track__fill,
+:host(:focus-within) .track__fill {
+  animation: track-fill 1.1s var(--ease-draw) both;
+}
+
+@keyframes track-fill {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: var(--ratio) 1;
+  }
+}
+
+.track__years {
+  grid-area: years;
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.track__years-value {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: var(--accent);
+  transition: scale 0.7s var(--ease-out-expo);
+}
+
+.track__years-unit {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.track__context {
+  grid-area: context;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition:
+    opacity var(--dur-base) var(--ease-inout),
+    translate var(--dur-base) var(--ease-out-expo);
+}
+
+:host(:hover) .track__context {
+  opacity: 1;
+  translate: 0 0;
+}
+
+:host(:hover) .track__name {
+  color: var(--accent-strong);
+}
+
+:host(:hover) .track__years-value {
+  scale: 1.18;
+}
+
+@media (max-width: 720px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name years'
+      'range years'
+      'gauge gauge'
+      'context context';
+    row-gap: 0.35rem;
+  }
+
+  .track__context {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track__fill {
+    scale: var(--ratio) 1;
+  }
+
+  :host(:hover) .track__fill,
+  :host(:focus-within) .track__fill {
+    animation: none;
+  }
+}
