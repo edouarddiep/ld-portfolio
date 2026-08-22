@@ -3,8 +3,7 @@
   grid-template-columns: minmax(0, 15rem) minmax(4rem, 1fr) auto;
   grid-template-areas:
     'name gauge years'
-    'range gauge years'
-    'context context context';
+    'companies gauge years';
   align-items: center;
   column-gap: clamp(0.75rem, 2vw, 1.5rem);
   row-gap: 0.2rem;
@@ -25,11 +24,13 @@
   transition: color var(--dur-fast) var(--ease-inout);
 }
 
-.track__range {
-  grid-area: range;
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
+/* Les entreprises remplacent l'ancienne plage d'annees et restent lisibles
+   en permanence : c'est une information, pas une decoration de survol. */
+.track__companies {
+  grid-area: companies;
+  font-size: 0.7rem;
   color: var(--text-faint);
+  transition: color var(--dur-fast) var(--ease-inout);
 }
 
 /* Epaisseur constante : c'est le remplissage qui porte l'animation,
@@ -98,25 +99,12 @@
   color: var(--text-faint);
 }
 
-.track__context {
-  grid-area: context;
-  margin-top: 0.3rem;
-  font-size: 0.72rem;
-  color: var(--text-faint);
-  opacity: 0;
-  translate: 0 -0.25rem;
-  transition:
-    opacity var(--dur-base) var(--ease-inout),
-    translate var(--dur-base) var(--ease-out-expo);
-}
-
-:host(:hover) .track__context {
-  opacity: 1;
-  translate: 0 0;
-}
-
 :host(:hover) .track__name {
   color: var(--accent-strong);
+}
+
+:host(:hover) .track__companies {
+  color: var(--text-muted);
 }
 
 :host(:hover) .track__years-value {
@@ -128,15 +116,9 @@
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       'name years'
-      'range years'
-      'gauge gauge'
-      'context context';
+      'companies years'
+      'gauge gauge';
     row-gap: 0.35rem;
-  }
-
-  .track__context {
-    opacity: 1;
-    translate: 0 0;
   }
 }
 

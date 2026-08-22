@@ -11,7 +11,7 @@ import {
   HOBBIES,
   LANGUAGES,
   PROFILE,
-  SKILLSET,
+  SOFT_SKILLS,
   SKILL_TRACKS,
   TOOL_FAMILIES
 } from '../../../core/data/profile.data';
@@ -49,7 +49,7 @@ export class PortfolioPageComponent {
   protected readonly skillTracks = SKILL_TRACKS;
   protected readonly experiences = EXPERIENCES;
   protected readonly toolFamilies = TOOL_FAMILIES;
-  protected readonly skillset = SKILLSET;
+  protected readonly softSkills = SOFT_SKILLS;
   protected readonly education = EDUCATION;
   protected readonly certifications = CERTIFICATIONS;
   protected readonly languages = LANGUAGES;

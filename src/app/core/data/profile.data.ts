@@ -21,6 +21,8 @@ export const PROFILE: Profile = {
   tagline: 'Content tells the story. Data settles the argument.',
   location: 'Gilly, Vaud — Switzerland',
   address: 'Route du Molard 36, 1182 Gilly — VD',
+  addressUrl:
+    'https://www.google.com/maps/search/?api=1&query=Route%20du%20Molard%2036%2C%201182%20Gilly%2C%20Switzerland',
   yearsLabel: '8+',
   yearsCaption: 'years in digital, media & content creation',
   intro:
@@ -34,12 +36,12 @@ export const PROFILE: Profile = {
 
 export const CHAPTERS: readonly Chapter[] = [
   { id: 'profile', index: '01', title: 'Profile' },
-  { id: 'expertise', index: '02', title: 'Expertise' },
-  { id: 'experience', index: '03', title: 'Experience' },
-  { id: 'toolbox', index: '04', title: 'Toolbox' },
-  { id: 'education', index: '05', title: 'Education' },
-  { id: 'hobbies', index: '06', title: 'Hobbies' },
-  { id: 'certificates', index: '07', title: 'Work certificates' },
+  { id: 'experience', index: '02', title: 'Experience' },
+  { id: 'certificates', index: '03', title: 'Work certificates' },
+  { id: 'expertise', index: '04', title: 'Expertise' },
+  { id: 'toolbox', index: '05', title: 'Toolbox' },
+  { id: 'education', index: '06', title: 'Education' },
+  { id: 'hobbies', index: '07', title: 'Hobbies' },
   { id: 'contact', index: '08', title: 'Contact' }
 ];
 
@@ -47,69 +49,63 @@ export const HIGHLIGHTS: readonly Highlight[] = [
   { value: '8+', label: 'Years of experience', context: 'Digital, media & content creation' },
   { value: '3', label: 'Industries', context: 'Luxury · FMCG · Digital agency' },
   { value: '45', label: 'Locales, 10 languages', context: 'Global scope on chopard.com' },
-  { value: '4 M', label: 'CHF media budget', context: 'B2C & B2B, managed yearly' }
+  {
+    value: '4 M',
+    label: 'CHF media budget',
+    context: 'B2C & B2B at Nespresso · 2022—2025'
+  }
 ];
 
 export const SKILL_TRACKS: readonly SkillTrack[] = [
   {
-    name: 'Content strategy',
-    range: '2015 — today',
-    years: 11,
-    context: 'Creative studios, Batmaid, Nespresso, Chopard'
-  },
-  {
-    name: 'Digital marketing & paid media',
-    range: '2018 — today',
-    years: 8,
-    context: 'SEA, paid social, display, programmatic'
+    name: 'Project management',
+    years: 8.5,
+    companies: 'Batmaid · FirstPoint · Nespresso · Chopard'
   },
   {
     name: 'Analytics & reporting',
-    range: '2018 — today',
     years: 8,
-    context: 'GA4, ContentSquare, Power BI, Looker Studio'
+    companies: 'FirstPoint · Nespresso · Chopard'
   },
   {
-    name: 'Project management',
-    range: '2018 — today',
-    years: 8,
-    context: 'Agencies, internal teams, global stakeholders'
+    name: 'Content strategy',
+    years: 7.5,
+    companies: 'Batmaid · Nespresso · Chopard'
   },
   {
-    name: 'Graphic design & art direction',
-    range: '2011 — 2018',
-    years: 7,
-    context: 'Freelance, Hémisphère, EcoVisuel, workshops'
+    name: 'Digital marketing & paid media',
+    years: 7.5,
+    companies: 'Batmaid · FirstPoint · Nespresso'
   },
   {
     name: 'SEA / SEO / SEM',
-    range: '2018 — 2025',
-    years: 7,
-    context: 'Google Ads & Microsoft Advertising, B2C and B2B'
-  },
-  {
-    name: '360° media strategy',
-    range: '2018 — 2025',
-    years: 7,
-    context: 'Performance, brand, OOH & DOOH'
-  },
-  {
-    name: 'E-commerce & e-retail',
-    range: '2019 — today',
-    years: 7,
-    context: 'SFCC, e-retailers, omnichannel conversion'
+    years: 7.5,
+    companies: 'Batmaid · FirstPoint · Nespresso'
   },
   {
     name: 'Budget management',
-    range: '2022 — 2025',
-    years: 4,
-    context: 'Up to CHF 2.9 M yearly performance budget'
+    years: 7,
+    companies: 'FirstPoint · Nespresso'
+  },
+  {
+    name: 'E-commerce & e-retail',
+    years: 5,
+    companies: 'FirstPoint · Nespresso · Chopard'
   },
   {
     name: 'CRM audience management',
-    range: '2022 — 2025',
     years: 4,
-    context: 'Adobe Experience Platform, reactivation strategies'
+    companies: 'FirstPoint · Nespresso'
+  },
+  {
+    name: 'Graphic design & art direction',
+    years: 3,
+    companies: 'Freelance · Hémisphère · EcoVisuel'
+  },
+  {
+    name: 'Newsletter management',
+    years: 2,
+    companies: 'Batmaid · Chopard'
   }
 ];
 
@@ -124,7 +120,8 @@ export const EXPERIENCES: readonly Experience[] = [
       'Responsible for developing and executing the global website content strategy for Chopard across 45 locales and 10 languages, in collaboration with a digital agency. Lead key digital activations on chopard.com and newsletters, ensuring an elevated online customer experience by analysing user interactions.',
     highlights: [
       'Global content strategy aligned with brand priorities, optimised for engagement and conversion',
-      'Digital activations on chopard.com and newsletters, driven by user interaction analysis',
+      'Newsletter strategy and production: editorial planning, content, segmentation and performance reading',
+      'Digital activations on chopard.com, driven by user interaction analysis',
       'Campaign amplification and content publishing for product launches and seasonal moments',
       'Seamless omnichannel conversion between online journeys and boutiques',
       'Cross-functional collaboration with e-commerce, product and CRM teams'
@@ -206,7 +203,8 @@ export const EXPERIENCES: readonly Experience[] = [
     highlights: [
       'Content creation and strategy, event organisation',
       'Instagram and Facebook management, organic and paid',
-      'Google Ads and Analytics for reporting, e-mailing on the customer base',
+      'Newsletter and e-mailing campaigns on the customer base, from copy to reporting',
+      'Google Ads and Analytics for campaign reporting',
       'Graphic design and digital visibility for events'
     ],
     achievements: []
@@ -237,58 +235,65 @@ export const TOOL_FAMILIES: readonly ToolFamily[] = [
     title: 'Digital media',
     tools: [
       'DV360',
-      'SA360',
       'Google Ads',
-      'Microsoft Advertising',
+      'LinkedIn Campaign Manager',
       'Meta Business Manager',
+      'Microsoft Advertising',
       'Pinterest Ads',
-      'Snapchat BM',
-      'LinkedIn Campaign Manager'
+      'SA360',
+      'Snapchat BM'
     ]
   },
   {
     title: 'Analytics & reporting',
-    tools: ['GA4', 'ContentSquare', 'Power BI', 'Looker Studio']
+    tools: [
+      'ContentSquare',
+      'GA4',
+      'Looker Studio',
+      'Power BI'
+    ]
   },
   {
     title: 'PM, CMS, CDP & platforms',
     tools: [
-      'Salesforce Commerce Cloud',
       'Adobe Experience Platform',
-      'Sprinklr',
-      'Jira',
-      'Trello',
-      'Google Tag Manager',
+      'Figma',
       'Google My Business',
-      'Figma'
+      'Google Tag Manager',
+      'Jira',
+      'Salesforce Commerce Cloud (SFCC)',
+      'SFCC Page Designer',
+      'Sprinklr',
+      'Trello'
     ]
   },
   {
     title: 'Adobe Creative Suite',
-    tools: ['Photoshop', 'Illustrator', 'InDesign', 'Premiere Pro']
+    tools: [
+      'Illustrator',
+      'InDesign',
+      'Photoshop',
+      'Premiere Pro'
+    ]
   },
   {
     title: 'Microsoft 365',
-    tools: ['Excel', 'PowerPoint', 'Word', 'OneNote']
+    tools: [
+      'Excel',
+      'OneNote',
+      'PowerPoint',
+      'Word'
+    ]
   }
 ];
 
-export const SKILLSET: readonly string[] = [
+export const SOFT_SKILLS: readonly string[] = [
   'Analytical mindset',
-  'Strong communicator',
-  'Project management',
-  'Multi-tasking',
-  'Digital-first & UX',
-  'Business-result mindset',
-  '360° media strategy',
-  'SEA / SEO / SEM',
-  'Paid media',
-  'Analytics & reporting',
-  'Budget management',
-  'Content strategy',
-  'E-commerce SEO',
-  'Content analysis',
-  'CRM audience management'
+  'Business result mindset',
+  'Digital first & UX',
+  'Multi-Tasking',
+  'Project Management',
+  'Strong Communicator'
 ];
 
 export const EDUCATION: readonly Education[] = [
@@ -339,17 +344,17 @@ export const CERTIFICATES: readonly Certificate[] = [
   {
     position: 'Performance Marketing Manager',
     company: 'Nestlé Nespresso SA',
-    period: 'Aug. 2019 — May 2025',
-    issued: 'Final work certificate · La Tour-de-Peilz, May 31, 2025',
+    period: 'Final work certificate',
+    issued: 'Aug. 2019 — May 2025 · La Tour-de-Peilz, May 31, 2025',
     pages: 2,
     file: 'certificates/nespresso-final-work-certificate-2025.pdf',
     qualities: [
-      'Strong professional knowledge',
-      'Rational and precise work',
-      'Initiative and flexibility',
-      'Stress resistance',
       'Clear communication',
-      'Collaboration and credibility'
+      'Collaboration and credibility',
+      'Initiative and flexibility',
+      'Rational and precise work',
+      'Stress resistance',
+      'Strong professional knowledge'
     ],
     signatories: [
       { name: 'Sandrine Boers', role: 'Brand Content & Sustainability Manager' },
@@ -364,12 +369,12 @@ export const CERTIFICATES: readonly Certificate[] = [
     pages: 2,
     file: 'certificates/nespresso-intermediate-certificate-2024-07.pdf',
     qualities: [
-      'Proven expertise',
-      'Outstanding performance',
+      'Credible presence',
       'Enthusiasm and commitment',
-      'Meticulously prepared projects',
       'Exemplary team player',
-      'Credible presence'
+      'Meticulously prepared projects',
+      'Outstanding performance',
+      'Proven expertise'
     ],
     signatories: [
       { name: 'Elba Ferreiro', role: 'Brand Communication Manager' },
@@ -384,12 +389,12 @@ export const CERTIFICATES: readonly Certificate[] = [
     pages: 2,
     file: 'certificates/nespresso-intermediate-certificate-2024-02.pdf',
     qualities: [
-      'Recognised expertise',
-      'Continuous learning',
       'Adaptability',
       'Calm under challenging circumstances',
-      'Timely communication',
-      'Confidence and credibility'
+      'Confidence and credibility',
+      'Continuous learning',
+      'Recognised expertise',
+      'Timely communication'
     ],
     signatories: [
       { name: 'Tristan Kohler', role: 'E-Commerce Manager' },

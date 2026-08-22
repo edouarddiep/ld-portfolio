@@ -7,6 +7,7 @@ export interface Profile {
   tagline: string;
   location: string;
   address: string;
+  addressUrl: string;
   yearsLabel: string;
   yearsCaption: string;
   intro: string;
@@ -28,9 +29,8 @@ export interface Highlight {
 
 export interface SkillTrack {
   name: string;
-  range: string;
   years: number;
-  context: string;
+  companies: string;
 }
 
 export interface Experience {
