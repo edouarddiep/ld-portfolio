@@ -348,42 +348,30 @@
   color: var(--accent);
 }
 
-.timeline__summary {
-  max-width: var(--measure);
-  margin-top: var(--space-4);
-  color: var(--text-muted);
-}
-
-.timeline__highlights {
+/* Blocs de responsabilite : un intitule court suivi de son paragraphe. */
+.timeline__blocks {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-4);
   max-width: var(--measure);
   margin: var(--space-5) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.timeline__highlights li {
-  position: relative;
-  padding-left: 1.4rem;
+.timeline__block-title {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.timeline__block-text {
   font-size: var(--step--1);
+  line-height: 1.65;
   color: var(--text-muted);
-}
-
-.timeline__highlights li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 0.65rem;
-  height: var(--rule);
-  background: var(--secondary);
-  transition: width var(--dur-fast) var(--ease-out-expo);
-}
-
-.timeline__highlights li:hover::before {
-  width: 1.05rem;
-  background: var(--accent);
 }
 
 .wins {

@@ -16,7 +16,7 @@ export const PROFILE: Profile = {
   firstName: 'Lydie',
   lastName: 'Diep',
   headline: 'Digital Marketing & Content Strategy',
-  role: 'Global E-Commerce Content & Activation Manager',
+  role: 'Global E-commerce Content & Activation Manager',
   company: 'Chopard',
   tagline: 'Content tells the story. Data settles the argument.',
   location: 'Gilly, Vaud — Switzerland',
@@ -111,20 +111,32 @@ export const SKILL_TRACKS: readonly SkillTrack[] = [
 
 export const EXPERIENCES: readonly Experience[] = [
   {
-    role: 'Global E-Commerce Content & Activation Manager',
+    role: 'Global E-commerce Content & Activation Manager',
     company: 'Chopard',
-    location: 'Meyrin, Geneva',
-    period: 'Jun. 2025 — Now',
+    location: 'Meyrin',
+    period: 'Jun. 2025 — Present',
     logo: 'img/logo-chopard.webp',
-    summary:
-      'Responsible for developing and executing the global website content strategy for Chopard across 45 locales and 10 languages, in collaboration with a digital agency. Lead key digital activations on chopard.com and newsletters, ensuring an elevated online customer experience by analysing user interactions.',
-    highlights: [
-      'Global content strategy aligned with brand priorities, optimised for engagement and conversion',
-      'Newsletter strategy and production: editorial planning, content, segmentation and performance reading',
-      'Digital activations on chopard.com, driven by user interaction analysis',
-      'Campaign amplification and content publishing for product launches and seasonal moments',
-      'Seamless omnichannel conversion between online journeys and boutiques',
-      'Cross-functional collaboration with e-commerce, product and CRM teams'
+    responsibilities: [
+      {
+        title: 'Global Content Strategy',
+        text: 'Develop and execute the global website content strategy for Chopard across 45 locales and 10 languages in collaboration with a digital agency. Ensure alignment with brand priorities and optimize content for engagement and conversion.'
+      },
+      {
+        title: 'Digital Activations',
+        text: 'Lead key digital activations on chopard.com and newsletters, leveraging user interaction analysis to enhance the online customer experience and drive engagement.'
+      },
+      {
+        title: 'Campaign Amplification',
+        text: 'Collaborate with marketing teams to amplify campaign visibility across digital touchpoints. Manage content publishing for product launches and seasonal campaigns to maximize brand impact.'
+      },
+      {
+        title: 'Omnichannel Conversion',
+        text: 'Implement strategies that ensure seamless integration between online and offline channels, improving the customer journey and driving conversions globally.'
+      },
+      {
+        title: 'Cross-Functional Collaboration',
+        text: 'Work closely with e-commerce, product, and CRM teams to align content initiatives with broader marketing and business objectives.'
+      }
     ],
     achievements: []
   },
@@ -132,101 +144,169 @@ export const EXPERIENCES: readonly Experience[] = [
     role: 'Performance Marketing Manager (Digital Media)',
     company: 'Nestlé Nespresso SA',
     location: 'Vevey',
-    period: 'Mar. 2022 — Jun. 2025',
+    period: 'Mar. 2022 — May 2025 · 3 years 3 months',
     logo: 'img/logo-nespresso.webp',
-    summary:
-      'Oversaw the planning and execution of digital media campaigns and paid search initiatives for the Swiss market, partnering with agencies to drive sales, revenue, customer reactivation and new member acquisition through CRM strategies.',
-    highlights: [
-      'Performance campaigns across PPC, paid social and display, with media and creative briefs aligned on the global strategy',
-      'Metric monitoring, A/B testing and post-analysis feeding the next strategies',
-      'CRM targeting and audience arbitrage to maximise ROAS',
-      'Annual performance budget ownership, B2C and B2B paid search accounts',
-      'Google Shopping product feed with a tech agency and an SEO expert',
-      'Brand media relay during a maternity leave, including OOH and DOOH'
+    responsibilities: [
+      {
+        title: 'Performance Media Campaigns',
+        text: 'Develop and execute performance marketing campaigns (PPC, paid social, paid display, etc.) in collaboration with a media agency. Draft clear media and creative briefs aligned with the global strategy and brand priorities. Implement CRM targeting strategies to ensure best ROAS.'
+      },
+      {
+        title: 'Campaign Monitoring',
+        text: 'Monitor and analyze media performance metrics, conduct A/B testing, and post-analyze reports to inform future strategies.'
+      },
+      {
+        title: 'Cross-Functional Collaboration',
+        text: 'Work with product, e-commerce, and CRM teams to align strategies and improve the customer journey. Use SEA insights to leverage SEO and improve ad quality scores.'
+      },
+      {
+        title: 'Budget Management',
+        text: 'Manage annual budgets and allocate resources to maximize ROAS. Monitor B2C and B2B SEA accounts for continuous optimization.'
+      },
+      {
+        title: 'Reporting & Insights',
+        text: 'Provide weekly SEA results to the e-commerce team and campaign results to the product team and other stakeholders. Stay up-to-date with industry trends.'
+      },
+      {
+        title: 'Product Feed Management',
+        text: 'Oversee product feed management with a tech agency to enhance promotions on Google Shopping. Implement innovative product feed formats and monitor for errors with the tech agency and SEO expert.'
+      }
     ],
     achievements: [
       '+30% CRM reactivation in Q1 2023',
-      '+3000% ROAS on B2C paid search',
-      'More than CHF 2 M revenue on a Q3 coffee campaign',
-      'CHF 2.9 M budget in 2025 and CHF 2.6 M in 2024'
+      '+3000% ROAS on B2C SEA',
+      'Over 2M in revenue ROAS on a Q3 coffee campaign',
+      'Managed a budget of over CHF 2.9M in 2025 and CHF 2.6M in 2024'
     ]
   },
   {
     role: 'Digital Acquisition & E-Retail Project Manager',
     company: 'Nestlé Nespresso SA',
-    location: 'Vevey',
-    period: 'Aug. 2019 — Feb. 2022',
+    location: 'Vevey, Vaud, Switzerland',
+    period: 'Aug. 2019 — Feb. 2022 · 2 years 7 months',
     logo: 'img/logo-nespresso.webp',
-    summary:
-      'Three responsibilities: enhancing e-retail visibility, acquiring new customers and managing online points of sale — while protecting brand quality at every retailer.',
-    highlights: [
-      'Partner management for Fust, MediaMarkt, Microspot, Digitec Galaxus, Nettoshop, Brack and Interdiscount',
-      'E-retail asset production with agencies, within the technical constraints of each retailer',
-      'Digital content library (DAM) for e-retailers in four languages',
-      'Omnichannel boutique presence: dedicated landing page, mobile app, Google My Business',
-      'Acquisition campaigns with external partners and third-party data'
+    responsibilities: [
+      {
+        title: 'eRetail Management',
+        text: 'Manage Nespresso\'s eRetail presence by ensuring visibility of national promotions across trade digital areas. Collaborate with marketing and Key Account Management teams to define a qualitative media and planning strategy throughout the year. Brief clients such as Fust, MediaMarkt, Microspot, Digitec Galaxus, Nettoshop, Brack, and Interdiscount.ch. Coordinate with agencies to produce eRetail assets while managing each retailer\'s technical constraints.'
+      },
+      {
+        title: 'Omnichannel Presence',
+        text: 'Ensure consistent quality and visibility of Nespresso boutiques across digital touchpoints. Create and maintain a dedicated landing page for store information, coordinate updates on the mobile app, and lead activities related to Google My Business (GMB).'
+      },
+      {
+        title: 'Acquisition Campaigns',
+        text: 'Lead impactful acquisition campaigns across media and offline channels, collaborating closely with external partners and media agencies to maximize reach and performance.'
+      }
     ],
     achievements: [
-      '5 new brand pages created at Nespresso e-retailers',
-      '72 N-Points (order terminals) created in Google My Business',
-      '−15% cost per acquisition vs previous year',
-      'Nespresso Store Locator launched following a request for proposal'
+      'Creation of 5 new brand pages at Nespresso e-retailers',
+      'Led the creation of 72 N-Points (order terminals) in Google My Business',
+      'Led an acquisition campaign with a third-party partner achieving -15% cost/acquisition vs previous year',
+      'Successfully launched the Nespresso Store Locator following an agency RFP'
     ]
   },
   {
     role: 'Digital Marketing Manager (80%)',
     company: 'FirstPoint Digital Agency',
-    location: 'Lausanne area',
-    period: 'Aug. 2018 — Jul. 2019',
+    location: 'Lausanne Area, Switzerland',
+    period: 'Aug. 2018 — Jul. 2019 · 1 year',
     logo: 'img/logo-firstpoint.webp',
-    summary:
-      'Managed client accounts by developing and executing digital strategies across paid and organic channels — SEA, SEO, social media, Google Display Ads and programmatic — with offers tailored to each objective and budget.',
-    highlights: [
-      'End-to-end ownership of B2B and B2C paid advertising accounts',
-      'Detailed monthly reporting and follow-up sessions with actionable recommendations',
-      'Data-driven campaign optimisation against agreed objectives'
+    responsibilities: [
+      {
+        title: 'Client Account Management',
+        text: 'Oversee client accounts for comprehensive digital strategy management, primarily focusing on Search Engine Advertising (SEA) and SEO, alongside paid social marketing and Google Display Ads, including programmatic campaigns.'
+      },
+      {
+        title: 'Tailored Offers & Strategies',
+        text: 'Develop tailored offers and strategies aligned with clients\' goals and budget constraints.'
+      },
+      {
+        title: 'Reporting & Follow-Up',
+        text: 'Deliver detailed monthly reports, conducting follow-up sessions to provide recommendations and ensure performance aligns with predefined goals.'
+      },
+      {
+        title: 'Paid Advertising Ownership',
+        text: 'Assume responsibility for end-to-end management and optimization of paid advertising accounts for both B2B and B2C companies.'
+      }
     ],
     achievements: [
-      '15 different client accounts managed along the year',
-      'Paid and organic visibility launched for a new actor in the Swiss market',
-      '+1000% ROAS generated for a food-industry brand'
+      'Management of 15 client accounts during the year',
+      'Successfully launched the visibility of a new actor in the Swiss market with paid advertising (SEA, display, SEM) and organic advertising (SEO, UX optimization, social media calendar presence)',
+      'Generated a +1000% ROAS for an actor in the agro-industrial industry'
     ]
   },
   {
     role: 'Digital Marketing & Visual Communication Assistant',
     company: 'Batmaid — Vanguard Internet SA',
-    location: 'Lausanne area',
-    period: 'Nov. 2017 — Mar. 2018',
+    location: 'Lausanne Region, Switzerland',
+    period: 'Nov. 2017 — Mar. 2018 · 5 months',
     logo: 'img/logo-batmaid.webp',
-    summary:
-      'Content, social media and visual communication for Batmaid and the other brands of the group: Avengarde, Gotham Coworking, Hôtel Bristol and Skyblue Club in Verbier.',
-    highlights: [
-      'Content creation and strategy, event organisation',
-      'Instagram and Facebook management, organic and paid',
-      'Newsletter and e-mailing campaigns on the customer base, from copy to reporting',
-      'Google Ads and Analytics for campaign reporting',
-      'Graphic design and digital visibility for events'
+    responsibilities: [
+      {
+        title: 'Graphic Design & Content Marketing',
+        text: 'Design and create communication content for Batmaid and define the associated content marketing strategy.'
+      },
+      {
+        title: 'Social Media Management',
+        text: 'Monitor the Instagram and Facebook accounts across both paid and organic activity.'
+      },
+      {
+        title: 'Email Marketing',
+        text: 'Create and send newsletters and email marketing campaigns to the customer database, based on novelties and promotions.'
+      },
+      {
+        title: 'Reporting & Analytics',
+        text: 'Use Google Ads and Google Analytics to report on campaign performance.'
+      },
+      {
+        title: 'Event Organization',
+        text: 'Organize events for the brand.'
+      },
+      {
+        title: 'Group Brands Support',
+        text: 'Work in parallel for businesses owned by Andreas Schollin-Borg, including Avengarde, Gotham Coworking, Hotel Bristol and Skyblue Club in Verbier, covering graphic design, event strategy and digital event visibility management.'
+      }
     ],
     achievements: []
   },
   {
-    role: 'Graphic Design & Art Direction',
-    company: 'Freelance · Hémisphère · EcoVisuel · SAWI · CERN',
-    location: 'Geneva & Lausanne',
-    period: '2011 — 2017',
+    role: 'Earlier creative positions',
+    company: 'Independent · Agence Hémisphère · CERN · EcoVisuel · SAWI · Polycom · Chopard',
+    location: 'Geneva & Lausanne regions, Switzerland',
+    period: 'Jun. 2011 — Sep. 2017',
     logo: '',
-    summary:
-      'The creative years: visual identity, art direction and digital media as a freelancer, in agencies and in workshops — the matrix behind the way I look at content today.',
-    highlights: [
-      'Freelance graphic designer, Dec. 2014 — Sep. 2017',
-      'Junior Art Director, Hémisphère agency, Geneva, 2017',
-      'Graphic design internship, EcoVisuel — responsible communication agency, 2016',
-      'Jewellery design, Chopard, Geneva, 2011'
+    responsibilities: [
+      {
+        title: 'Graphic Designer — Freelance, Independent',
+        text: 'Dec. 2014 — Sep. 2017 · 2 years 10 months'
+      },
+      {
+        title: 'Junior Art Director, Agence Hémisphère',
+        text: 'Jan. 2017 — May 2017 · 5 months · Geneva Region, Switzerland'
+      },
+      {
+        title: 'CERN CMS Contest, CERN',
+        text: 'Oct. 2016 · 1 month · Geneva Region, Switzerland. Contest: 1st place obtained.'
+      },
+      {
+        title: 'Graphic Designer Intern, EcoVisuel — Agence de Communication Responsable',
+        text: 'Apr. 2016 — Jun. 2016 · 3 months · Geneva Region, Switzerland'
+      },
+      {
+        title: 'Workshop Consultant as Graphic Designer for Pilz Agency, SAWI — Centre suisse d’enseignement du marketing',
+        text: 'Oct. 2015 · 1 month · Lausanne Region, Switzerland. Worked with professionals from the SAWI Group and Pilz agency on the Spiralps brand. 1st place obtained.'
+      },
+      {
+        title: 'Interdisciplinary Workshop — Graphic Designer, Polycom',
+        text: '2015 · Less than one year'
+      },
+      {
+        title: 'Jewelry Designer, Chopard',
+        text: 'Jun. 2011 · 1 month · Geneva Region, Switzerland. 1-week internship: jewellery design.'
+      }
     ],
-    achievements: [
-      '1st place at the CERN CMS competition, October 2016',
-      '1st place at the SAWI × Pilz agency workshop on the Spiralps brand, October 2015'
-    ]
+    achievements: []
   }
 ];
 

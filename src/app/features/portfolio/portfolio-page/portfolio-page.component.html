@@ -51,11 +51,14 @@
             <div class="timeline__detail">
               <h3 class="timeline__role">{{ job.role }}</h3>
               <p class="timeline__company">{{ job.company }}</p>
-              <p class="timeline__summary">{{ job.summary }}</p>
-
-              <ul class="timeline__highlights">
-                @for (highlight of job.highlights; track highlight) {
-                  <li>{{ highlight }}</li>
+              <ul class="timeline__blocks">
+                @for (block of job.responsibilities; track block.text) {
+                  <li class="timeline__block">
+                    @if (block.title) {
+                      <h4 class="timeline__block-title">{{ block.title }}</h4>
+                    }
+                    <p class="timeline__block-text">{{ block.text }}</p>
+                  </li>
                 }
               </ul>
 

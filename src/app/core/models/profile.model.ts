@@ -39,9 +39,15 @@ export interface Experience {
   location: string;
   period: string;
   logo: string;
-  summary: string;
-  highlights: readonly string[];
+  responsibilities: readonly Responsibility[];
   achievements: readonly string[];
+}
+
+/** Un bloc de responsabilite LinkedIn. `title` est vide quand la source
+ *  n'en donne pas et que le contenu se lit comme une simple puce. */
+export interface Responsibility {
+  title: string;
+  text: string;
 }
 
 export interface ToolFamily {
